@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdicts"],
+  "properties": {
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "evidence", "reasoning", "verdict", "caused_by_change", "severity", "duplicate_of", "correction", "missing", "missing_is_outside", "expected", "expected_to_fail"],
+        "properties": {
+          "id": {"type": "string"},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["side", "file", "line", "quote"],
+              "properties": {
+                "side": {"type": "string", "enum": ["head", "base"]},
+                "file": {"type": "string"},
+                "line": {"type": "integer"},
+                "quote": {"type": "string"}
+              }
+            }
+          },
+          "reasoning": {"type": "string"},
+          "verdict": {"type": "string", "enum": ["confirmed", "refuted", "unproven"]},
+          "caused_by_change": {"type": "boolean"},
+          "severity": {"type": "string", "enum": ["P0", "P1", "P2", "P3"]},
+          "duplicate_of": {"type": ["string", "null"]},
+          "correction": {"type": "string"},
+          "missing": {"type": "string"},
+          "missing_is_outside": {"type": "boolean"},
+          "expected": {"type": "string"},
+          "expected_to_fail": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

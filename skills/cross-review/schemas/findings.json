@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["files_examined", "findings"],
+  "properties": {
+    "files_examined": {"type": "array", "items": {"type": "string"}},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "line", "side", "anchor", "title", "defect", "trigger", "effect", "fix", "severity"],
+        "properties": {
+          "file": {"type": "string"},
+          "line": {"type": "integer"},
+          "side": {"type": "string", "enum": ["head", "base"]},
+          "anchor": {"type": "string"},
+          "title": {"type": "string"},
+          "defect": {"type": "string"},
+          "trigger": {"type": "string"},
+          "effect": {"type": "string"},
+          "fix": {"type": "string"},
+          "severity": {"type": "string", "enum": ["P0", "P1", "P2", "P3"]}
+        }
+      }
+    }
+  }
+}
